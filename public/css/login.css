@@ -1,0 +1,22 @@
+.remember-forgot-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+    margin-bottom: 15px;
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+}
+
+.forgot-link {
+    font-size: 0.9em;
+    text-decoration: none;
+    color: #007bff;
+}
+
+.forgot-link:hover {
+    text-decoration: underline;
+}

@@ -1,0 +1,92 @@
+.donation-container {
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+.donation-container .auth-title{
+    color: #011c43;
+}
+.donation-card {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.goal-info {
+    font-size: 1.1em;
+    margin-bottom: 20px;
+    color: var(--primary-darker-blue);
+}
+
+.donation-card label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: var(--text-dark);
+}
+
+.donation-card input[type="number"],
+.donation-card textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--mid-gray);
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-size: 1em;
+}
+
+.donate-submit-btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 25px;
+    background-color: var(--primary-green2); /* Usar o verde para a ação de doar */
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.donate-submit-btn:hover {
+    background-color: var(--secondary-green-hover);
+}
+
+.donation-type-wrapper {
+    display: flex;
+    gap: 12px;
+}
+
+.donation-type-option {
+    position: relative;
+    cursor: pointer;
+}
+
+.donation-type-option input {
+    display: none;
+}
+
+.donation-type-option span {
+    display: inline-block;
+    padding: 10px 18px;
+    border: 2px solid var(--primary-green2);
+    border-radius: 6px;
+    color: var(--primary-green2);
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.donation-type-option:hover span {
+    background-color: var(--secondary-green-hover);
+    color: white;
+    border-color: var(--secondary-green-hover);
+}
+
+.donation-type-option input:checked + span {
+    background-color: var(--primary-green2);
+    color: white;
+    border-color: var(--primary-green2);
+}

@@ -1,0 +1,177 @@
+@startuml
+left to right direction
+skinparam style strictuml
+skinparam linetype ortho
+skinparam nodesep 25
+
+'==============================
+' CLASSES
+'==============================
+
+class User {
+    username : String
+    email : String
+    nationality : String 
+    password : String 
+    isAdmin : Bool
+    profilePicture : String
+    --
+    constraints
+    { username NOT NULL }
+    { email NOT NULL }
+    { email UNIQUE }
+    { nationality NOT NULL }
+    { password NOT NULL }
+    { username UNIQUE }
+}
+
+class Campaign {
+    title : String
+    smallDescription : String
+    longDescription : String
+    expiryDate : Date
+    goal : Float
+    raised : Float
+    --
+    constraints
+    { title NOT NULL }
+    { expiryDate NOT NULL }
+    { longDescription NOT NULL }
+    { goal NOT NULL }
+    { goal > 0 }
+}
+
+class Donation {
+    value : Float
+    date : Date
+    type : String
+    --
+    constraints
+    { value > 0 }
+    { value NOT NULL }
+    { type NOT NULL }
+    { date NOT NULL }
+}
+
+class CampaignMedia {
+    media : String
+}
+
+class Category {
+    name : String
+    --
+    constraints
+    { name UNIQUE }
+    { name NOT NULL }
+}
+
+class Comment {
+    text : String
+    date : Date
+    --
+    constraints
+    { text NOT NULL }
+    { date NOT NULL }
+}
+
+class Chat {
+}
+
+class ChatMessage {
+    text : String
+    date : Date
+    --
+    constraints
+    { text NOT NULL }
+    { date NOT NULL }
+}
+
+class Report {
+    reason : String
+    date : Date
+    targetType : String
+    status : String
+    --
+    constraints
+    { reason NOT NULL }
+    { date NOT NULL }
+    { targetType NOT NULL }
+    { status NOT NULL }
+}
+
+class Notification {
+    message : String
+    type : String
+    date : Date
+    isRead : Bool
+    --
+    
+    constraints
+    { message NOT NULL }
+    { type NOT NULL }
+    { date NOT NULL }
+}
+
+class Update {
+    title : String
+    description : String
+    date : Date
+    --
+    constraints
+    { title NOT NULL }
+    { description NOT NULL }
+    { date NOT NULL }
+}
+
+'==============================
+' RELATIONSHIPS
+'==============================
+
+' A Campaign “owns” its Comments, Donations, and Media (cannot exist without Campaign)
+Campaign "1" *-- "*" Comment
+Campaign "1" *-- "*" Donation
+Campaign "1" *-- "*" CampaignMedia
+
+' Campaign can be associated with multiple Categories, but both exist independently
+Campaign "*" o-- "*" Category
+
+' A Campaign is owned by one User, but Users can have many Campaigns
+Campaign "*" -- "1" User : "owner"
+
+' Users can follow multiple Campaigns
+User "*" -- "*" Campaign : "follows"
+
+' Donations are made by Users to Campaigns
+Donation "*" --> "1" User : "made by"
+
+' Comments are made by Users
+Comment "*" --> "1" User : "written by"
+
+' Chat involves two Users
+Chat "*" -- "2" User : "participants"
+
+' Chat owns its Messages
+Chat "1" *-- "*" ChatMessage
+
+' Each Message is sent by one User
+ChatMessage "*" --> "1" User : "sent by"
+
+' Reports can be made by Users on Campaigns or Comments
+Report "*" --> "1" User : "reported by"
+Report "*" --> "0..1" Campaign : "targets"
+Report "*" --> "0..1" Comment : "targets"
+
+' Notifications belong to a User (Composition)
+User "1" *-- "*" Notification
+
+' Notifications can be triggered by Campaign or Comment activity (Dependency)
+Notification ..> Campaign : "triggered by"
+Notification ..> Comment : "triggered by"
+
+' Updates are part of a Campaign
+Campaign "1" *-- "*" Update
+
+' Updates are authored by Users
+Update "*" --> "1" User : "created by"
+
+@enduml

@@ -1,0 +1,291 @@
+#upgradeModeBtn,
+#destroyModeBtn,
+#ReportUserModeBtn,
+#ReportCampaignModeBtn,
+#ReportCommentModeBtn,
+#BlockModeBtn {
+    display: block;
+    width: 300px;
+    height: 40px;
+    text-align: left;
+
+    background: transparent;
+    border: 1px solid #1852f3;
+    border-top: 0;
+    border-radius: 0;
+
+    margin: 0px 10px;
+
+    text-align: left;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: 500;
+    color: #1852f3;
+}
+
+#upgradeModeBtn:hover,
+#destroyModeBtn:hover,
+#ReportUserModeBtn:hover,
+#ReportCampaignModeBtn:hover,
+#ReportCommentModeBtn:hover,
+#BlockModeBtn:hover {
+    background-color: #1852f3;
+    color: white;
+}
+
+#upgradeModeBtn {
+    margin: 10px 0px 0px 10px;
+    border-radius: 10px 10px 0px 0px;
+    border: 1px solid #1852f3;
+}
+
+#BlockModeBtn {
+    margin: 0px 0px 10px 10px;
+    border-radius: 0px 0px 10px 10px;
+}
+
+h2 {
+    text-align: left;
+    margin-left: 10px;
+    margin-top: 10px;
+    color: #1852f3;
+}
+
+
+.admin-container {
+    display: flex;
+    width: 100%;
+    min-height: 300px;
+}
+
+.admin-menu {
+    width: 280px;
+    padding-top: 20px;
+}
+
+.admin-content {
+    flex: 1;
+    padding: 30px;
+    margin-left: 30px;
+    margin-top: 50px;
+}
+
+
+#upgradeMode .auth-title,
+#destroyMode .auth-title {
+    margin-bottom: 25px;
+    font-size: 22px;
+    font-weight: 800;
+    color: #1852f3;
+}
+
+#upgradeMode label,
+#destroyMode label {
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: #333;
+}
+
+#upgradeMode input[type="email"],
+#destroyMode input[type="email"] {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+
+#upgradeMode button[type="submit"],
+#destroyMode button[type="submit"] {
+    width: 100%;
+    padding: 12px;
+    background: #1852f3;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#upgradeMode button[type="submit"]:hover,
+#destroyMode button[type="submit"]:hover {
+    background: #0f3edc;
+    box-shadow: 0 6px 14px rgba(24, 82, 243, 0.35);
+}
+
+#upgradeMode .sucess,
+#destroyMode .sucess {
+    display: block;
+    margin: 10px 0px 10px 0px;
+    padding: 10px;
+    background: #e9fce9;
+    color: #1e7f1e;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+#upgradeMode .error,
+#destroyMode .error {
+    display: block;
+    margin: 10px 0px 10px 0px;
+    padding: 10px;
+    background: #ffecec;
+    color: #b40000;
+    border-radius: 6px;
+    font-weight: 600;
+    width: 100%;
+}
+
+.report-pending-details,
+.report-resolved-details {
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 15px 20px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.report-pending-details p,
+.report-resolved-details p {
+    margin: 5px 0;
+    font-size: 0.95rem;
+    color: #333;
+}
+
+.report-pending-details p strong,
+.report-resolved-details p strong {
+    color: #555;
+}
+
+.report-pending-details a,
+.report-resolved-details a {
+    color: #1d4ed8;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.report-pending-details a:hover,
+.report-resolved-details a:hover {
+    color: #2563eb;
+}
+
+.buttons,
+.reject-btn {
+    background-color: white;
+    color: #1e4fff;
+    border: 1px solid #1e4fff;
+    font-size: 14px;
+    height: 40px;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+.buttons:hover {
+    background-color: #1e4fff;
+    color: white;
+}
+
+.accept-btn {
+    background-color: #1852f3;
+    color: white !important;
+    margin-right: 2rem;
+}
+
+/* Desktop: hide hamburger */
+.admin-hamburger {
+    display: none;
+}
+
+/* ===========================================
+   MOBILE RESPONSIVE
+   =========================================== */
+@media (max-width: 768px) {
+
+    body {
+        display: flex;
+        justify-content: space-between;
+        flex-direction: column;
+        height: 100vh;
+    }
+
+    .admin-container {
+        flex-direction: column;
+    }
+
+    /* Hamburger button */
+    .admin-hamburger {
+        display: block;
+        width: calc(100% - 20px);
+        margin: 10px;
+        padding: 12px;
+        font-size: 16px;
+        font-weight: 700;
+        background: #1852f3;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+
+    /* Hide sidebar by default */
+    .admin-menu {
+        width: calc(100% - 20px);
+        margin: 10px;
+        padding: 10px 0;
+        background: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+        display: none;
+    }
+
+    /* Show when active */
+    .admin-menu.active {
+        display: block;
+    }
+
+    /* Sidebar buttons */
+    #upgradeModeBtn,
+    #destroyModeBtn,
+    #ReportUserModeBtn,
+    #ReportCampaignModeBtn,
+    #ReportCommentModeBtn,
+    #BlockModeBtn {
+        width: calc(100% - 20px);
+        margin: 0 auto;
+        text-align: center;
+        border-radius: 0;
+    }
+
+    #upgradeModeBtn {
+        border-radius: 10px 10px 0 0;
+    }
+
+    #BlockModeBtn {
+        border-radius: 0 0 10px 10px;
+    }
+
+    h2 {
+        text-align: center;
+        margin-left: 0;
+    }
+
+    /* Content spacing */
+    .admin-content {
+        margin-left: 0;
+        margin-top: 10px;
+        padding: 15px;
+    }
+
+    #blockTabs li a {
+        padding: 0.5rem;
+        font-size: 0.9rem;
+    }
+}

@@ -1,0 +1,51 @@
+@startuml Sitemap
+skinparam rectangle {
+  BackgroundColor White
+  RoundCorner 15
+}
+
+skinparam package{
+    BackgroundColor #DDDDDD
+}
+
+rectangle "**Homepage**\n(UI01)" as Homepage
+
+package "Static Pages" {
+  rectangle "**About**\n(UI03)" as About
+  rectangle "**FAQ**\n(UI02)" as FAQ
+}
+
+package "User Pages" {
+  rectangle "**Register/Login**\n(UI06)" as Authentication
+  rectangle "**User Profile**\n(UI04)" as Profile
+  rectangle "**Edit Profile**\n(UI05)" as EditProfile
+}
+
+package "Admin Pages" {
+  rectangle "**Admin Menu**\n(UI07)" as AdminMenu
+  rectangle "**Pending Campaigns**\n(UI08)" as PendingCampaigns
+}
+
+package "Campaign Pages" {
+  rectangle "**Create Campaign**\n(UI11)" as CreateCampaign
+  rectangle "**Chat**\n(UI13)" as Chat
+  rectangle "**Campaign**\n(UI12)" as Campaign
+  rectangle "**Campaign Category**\n(UI10)" as CampaignCategory
+  rectangle "**Search**\n(UI09)" as Search
+}
+
+Homepage -left- About
+Homepage -left- FAQ
+Homepage -down- Authentication
+Homepage -down- Profile
+Profile -down- EditProfile
+Homepage -up- AdminMenu
+AdminMenu -up- PendingCampaigns
+Homepage -right- CreateCampaign
+Homepage -right- CampaignCategory
+Homepage -right- Search
+CreateCampaign -down- Campaign
+Campaign -down- Chat
+
+
+@enduml

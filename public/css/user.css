@@ -1,0 +1,428 @@
+/* ----------------------------------- */
+/* Secção Global e Estrutura */
+/* ----------------------------------- */
+
+#profile {
+    max-width: 1200px;
+    margin: 4em auto;
+    /* Centraliza a secção no ecrã */
+    padding: 0 2em;
+    font-family: Arial, sans-serif;
+    color: var(--text-dark);
+}
+
+#profile>h1 {
+    font-size: 2.2em;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+/* ----------------------------------- */
+/* Cartão Principal do Perfil */
+/* ----------------------------------- */
+
+#profileCard {
+    display: flex;
+    align-items: flex-start;
+    gap: 40px;
+    padding: 30px;
+    background-color: whitesmoke;
+    /* Fundo cinza suave para destacar o cartão */
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    margin-bottom: 40px;
+}
+
+.profile-title-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+.profile-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Espaço entre o avião e o botão de Block */
+}
+
+.btn-icon {
+    background: none;
+    border: none;
+    padding: 5px;
+    margin: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    transition: transform 0.2s;
+}
+
+.btn-icon:hover {
+    transform: scale(1.1);
+}
+#message_icon {
+    width: 24px; /* Ajusta o tamanho conforme necessário */
+    height: auto;
+}
+.user-report-btn {
+    cursor: pointer;
+    transition: all 0.2s;
+    height: 28px;
+    width: 28px; /* Formato quadrado para o ícone */
+}
+
+.user-report-btn:hover{
+    transform: scale(1.1);
+}
+
+/* --- Secção da Foto (profilePhoto) --- */
+
+.photo-wrapper {
+    width: 170px;
+    /* Largura para o contentor */
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    /* Empilha verticalmente */
+    align-items: center;
+    flex-shrink: 0;
+    position: relative;
+    padding: 0;
+}
+
+.profile-photo {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    overflow: hidden;
+    background-color: var(--mid-gray);
+    border: 1px solid var(--mid-gray);
+    margin-bottom: 10px;
+    /* Espaço entre a foto e o formulário de upload */
+}
+
+.profile-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#photoUploadForm {
+    width: 100%;
+    /* display: flex; REMOVIDO PARA EVITAR CONFLITO COM O INPUT FILE */
+    display: block;
+    /* Usar block, mas podemos manter o flexbox nos filhos */
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    padding: 0;
+    margin-top: 10px;
+    /* Adicionado para separar da foto */
+}
+
+#profilePictureInput {
+    /* CORREÇÃO AQUI */
+    display: block;
+    /* Garante que é tratado como um bloco normal */
+    width: 100%;
+    padding: 6px 0;
+    margin-bottom: 5px;
+    border: none;
+    background: transparent;
+    font-size: 0.9em;
+    box-sizing: border-box;
+}
+
+.submit-photo-btn {
+    display: block;
+    /* Garante que o botão aparece numa nova linha se for necessário */
+    background-color: var(--primary-blue);
+    color: white;
+    padding: 8px 10px;
+    width: 100%;
+    border: none;
+    border-radius: 4px;
+    font-size: 0.9em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.submit-photo-btn:hover {
+    background-color: var(--primary-blue-hover);
+}
+
+
+/* Botão de Upload (Se estiver dentro do partial) */
+.edit-photo-btn {
+    /* Estilo e posicionamento para o ícone de caneta/câmara sobreposta */
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    background-color: var(--primary-blue);
+    color: white;
+    border: 3px solid white;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    font-size: 14px;
+    z-index: 10;
+}
+
+/* --- Secção da Informação (profileInfoCard) --- */
+
+.profile-info {
+    flex-grow: 1;
+    padding: 0;
+    /* Adicionar um pequeno fundo branco para destacar a área de info dentro do card cinza */
+    background-color: white;
+    padding: 20px;
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.profile-info h3 {
+    font-size: 1.1em;
+    font-weight: bold;
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: var(--primary-darker-blue);
+}
+
+/* Visualização dos dados */
+.profile-info p {
+    margin: 8px 0;
+    font-size: 1em;
+    display: flex;
+}
+
+.profile-info strong {
+    font-weight: 600;
+    color: var(--gray);
+    min-width: 140px;
+    /* Largura para alinhar os valores */
+    display: inline-block;
+}
+
+/* Estilo do Botão Principal (Edit Profile/Delete Account) */
+.profile-info .button,
+.profile-info button[type="submit"] {
+    padding: 8px 15px;
+    margin-top: 15px;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+/* Botão Edit Profile */
+#editProfileBtn {
+    background-color: var(--primary-blue);
+    color: white !important;
+    border: none;
+}
+
+#editProfileBtn:hover {
+    background-color: var(--primary-blue-hover);
+}
+
+/* Botão Delete Account */
+.profile-info form button[type="submit"] {
+    background-color: var(--error-red);
+    color: white;
+    border: none;
+    margin-left: 20px;
+    /* Espaçamento do botão de edição */
+}
+
+/* ----------------------------------- */
+/* Campos de Edição (Modo Edit) */
+/* ----------------------------------- */
+
+#editMode .button-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+    align-items: center;
+}
+
+#editMode .button-group .btn {
+    font-size: 14px;
+    line-height: 1.5;
+    height: auto;
+}
+
+#editMode .save-button {
+    background-color: var(--primary-green2);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+
+#editMode .save-button:hover {
+    background-color: #2aa84f;
+}
+
+#editMode .cancel-button {
+    background-color: var(--mid-gray);
+    color: var(--text-dark);
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+    margin-top: 15px;
+}
+
+#editMode .cancel-button:hover {
+    background-color: #b3b3b3;
+}
+
+#editMode .delete-button {
+    background-color: var(--error-red);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+
+#editMode .delete-button:hover {
+    background-color: #c82333;
+}
+
+#editMode input[type="text"],
+#editMode input[type="email"],
+#editMode input[type="password"] {
+    width: 100%;
+    padding: 6px 10px;
+    margin-bottom: 8px;
+    border: 1px solid var(--mid-gray);
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+#editMode p {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+#editMode p strong {
+    flex-basis: 140px;
+    flex-shrink: 0;
+}
+
+#editMode input {
+    flex-grow: 1;
+}
+
+/* ----------------------------------- */
+/* Secções de Campanhas (My/Followed) */
+/* ----------------------------------- */
+
+#otherInfo {
+    display: flex;
+    gap: 30px;
+    margin-top: 50px;
+}
+
+#myCampaigns,
+#followingCampaigns {
+    flex: 1;
+    min-width: 300px;
+}
+
+#myCampaigns h2,
+#followingCampaigns h2 {
+    font-size: 1.5em;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: var(--primary-darker-blue);
+}
+
+/* --- Cartão de Campanha (Partial) --- */
+
+.follow-campaign-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 1px solid var(--mid-gray);
+    border-radius: 8px;
+    background-color: white;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.campaign-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: .25rem;
+}
+
+.campaign-line {
+    margin: 2px 0;
+    font-size: 0.9rem;
+    color: var(--gray);
+}
+
+.progress-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+/* Links (edit/view campaign) */
+.progress-link {
+    color: var(--primary-blue2);
+    text-decoration: none;
+    opacity: 0.85;
+    transition: color 0.1s, opacity 0.1s;
+}
+
+.progress-link:hover {
+    opacity: 1;
+}
+
+/* Círculo de Progresso */
+.progress-circle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: var(--mid-gray);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    color: var(--text-dark);
+    font-size: 1.1em;
+    flex-shrink: 0;
+}
+
+/* ----------------------------------- */
+/* Responsividade */
+/* ----------------------------------- */
+
+@media (max-width: 768px) {
+    #profileCard {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .profile-info {
+        padding: 10px;
+    }
+
+    #otherInfo {
+        flex-direction: column;
+        gap: 20px;
+    }
+}

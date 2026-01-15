@@ -1,0 +1,1021 @@
+/* ===========================================
+   COLORS
+=========================================== */
+:root {
+  --primary-blue2: #327094;
+  --primary-green2: #5FA462;
+  --primary-darker-blue: #011c43;
+  --primary-blue: #1E6FFF;
+
+  --primary-blue-hover: #1558cc;
+  --secondary-blue2: #3299D5;
+
+  --secondary-green: #22B573;
+  --secondary-green-hover: #1d9a61;
+
+  --light-gray: #f4f4f4;
+  --mid-gray: #e5e7eb;
+  --gray: #808080;
+  --text-dark: #111827;
+  --error-red: #ff6b6b;
+  --success-green: #90ee90;
+}
+/* Container da notificação *//* Container da notificação */
+.notification {
+  position: fixed;
+  top: 100px; /* distância do topo */
+  right: -360px; /* inicia fora da tela */
+  background-color:#2ecc71;
+  color: #fff;
+  padding: 16px 20px 14px 20px !important;
+  width: 320px !important;
+  max-width: 90vw; /* Evita que saia da tela em telemóveis */
+  border-radius: 8px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  font-family: Arial, sans-serif;
+  font-size: 14px !important;
+  transition: right 0.4s ease, opacity 0.4s ease;
+  opacity: 0;
+  z-index: 1000;
+}
+
+/* Mostrar notificação */
+.notification.show {
+  right: 20px; /* entra na tela */
+  opacity: 1;
+}
+
+/* Cabeçalho da notificação (título + X) */
+.notification-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center; /* garante alinhamento vertical */
+  margin-bottom: 8px;
+}
+
+/* Título */
+.notification-header h4 {
+  margin: 0 !important;
+  font-size: 16px !important;
+  font-weight: bold;
+  flex: 1 !important; /* ocupa o espaço restante */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Botão X */
+.close-button {
+  flex-shrink: 0; /* Impede o botão de diminuir se o título for grande */
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 24px; /* maior */
+  font-weight: bold;
+  cursor: pointer;
+  line-height: 1 !important;
+  padding: 0;
+  margin-left: 10px; /* separação do título */
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.close-button:hover {
+  transform: scale(1.2);
+}
+
+#message_icon {
+  width: 1.5em;
+  object-fit: contain; /* opcional, mantém proporção */
+}
+
+
+
+body {
+  background-color: var(--light-gray);
+  color: var(--text-dark);
+  margin: 0;
+  padding: 100px 0px 0px;
+}
+
+/* ===========================================
+     Header
+  =========================================== */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: var(--light-gray);
+  margin: 0;
+  padding: 0.2em 2em;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  z-index: 999;
+}
+
+header>nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+#logo {
+  height: 6em;
+}
+
+header a {
+  text-decoration: none;
+  color: rgb(79, 79, 79);
+  font-weight: 500;
+}
+
+header a:hover {
+  color: black;
+}
+
+.button {
+  padding: 0.4em 0.9em;
+  border-radius: 6px;
+  border: 1px solid var(--primary-blue);
+  color: var(--primary-blue) !important;
+  transition: 0.2s;
+}
+
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: var(--light-gray);
+  margin: 0;
+  padding: 0.2em 2em;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  z-index: 999;
+}
+
+header nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+header #logo {
+  height: 6em;
+  display: block;
+}
+
+header nav a {
+  text-decoration: none;
+  color: rgb(79, 79, 79);
+  font-weight: 500;
+}
+
+header nav a:hover {
+  color: black;
+}
+
+header nav .nav-links li,
+header nav .visitor-nav-links li {
+  margin: 0;
+  padding: 0;
+}
+header nav .nav-links li:nth-child(2) {
+  padding: 0 0;
+  margin: 0 0;
+}
+
+header nav .nav-links,
+header nav .visitor-nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1.5em;
+  align-items: flex-end;
+  margin: 0;
+  padding: 1em 0em;
+}
+
+/* Adicionar para garantir que não há espaçamento interno nos itens da lista que a desloque */
+
+
+header nav .header-buttons {
+  padding: 0.3em 0.8em;
+  border-radius: 6px;
+  border: 1px solid var(--primary-blue);
+  color: var(--primary-blue) !important;
+  transition: 0.2s;
+}
+
+.button:hover {
+  background: var(--primary-blue-hover);
+  color: white !important;
+  border-color: var(--primary-blue-hover);
+
+}
+
+header nav .header-buttons:hover {
+  background: var(--primary-blue-hover);
+  color: white !important;
+  border-color: var(--primary-blue-hover);
+}
+
+/* ===========================================
+     Footer
+  =========================================== */
+footer {
+  background: var(--primary-darker-blue);
+  margin: 0;
+  padding: 2em 0em;
+}
+
+footer div p {
+  color: white;
+  padding: 0 2em;
+}
+
+/* ===========================================
+GENERAL LAYOUT
+=========================================== */
+
+.page-content {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+
+
+/* ===========================================
+   HERO SECTION
+=========================================== */
+
+.hero-title {
+  font-size: 5rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+}
+
+.hero-subtitle {
+  font-size: 3rem;
+  color: #6b7280;
+}
+
+.hero-buttons {
+  margin-bottom: 5rem;
+}
+
+.hero-buttons a {
+  padding: 0.7rem 1.4rem;
+  font-weight: 600;
+  border-radius: 6px;
+  margin: 0 0.5rem;
+  text-decoration: none;
+}
+
+/* Blue primary button */
+.btn-primary {
+  background: var(--primary-blue);
+  color: white !important;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  width: 100px;
+}
+
+.btn-primary:hover {
+  background: var(--primary-blue-hover);
+}
+
+/* Green secondary button */
+.btn-secondary {
+  background: var(--secondary-green);
+  color: white !important;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  background: var(--secondary-green-hover);
+}
+
+/* ===========================================
+   SEARCH FORM
+=========================================== */
+
+.page-content .search-form {
+  max-width: none;
+  margin: 0;
+  display: flex;
+  width: 100%;
+  height: fit-content;
+  background: white;
+  padding: 1rem;
+  border-radius: 8px;
+}
+
+.page-content .search-form input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 0.5rem;
+  outline: none;
+  margin: 0;
+  height: 100%;
+  width: 90%;
+  font-size: 1rem;
+  align-self: center;
+
+}
+
+.page-content .search-form button {
+  margin: 0rem;
+}
+
+/* ===========================================
+   CATEGORY SELECT
+=========================================== */
+
+.page-content form {
+  max-width: none;
+  margin: 2rem 0;
+  padding: 0;
+  background-color: white;
+  border-radius: 0;
+}
+
+.page-content .category-select {
+  width: 100%;
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  border: 1px solid var(--mid-gray);
+  font-size: 1rem;
+}
+
+/* ===========================================
+   CAMPAIGN SECTION
+=========================================== */
+
+.section-title {
+  font-size: 1.7rem;
+  font-weight: 700;
+  margin-top: 2rem;
+}
+
+/* grid of 3 columns */
+.campaign-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-gap: 2rem;
+  margin-top: 1.8rem;
+}
+
+
+/* ===========================================
+   CAMPAIGN CARD
+=========================================== */
+
+.campaign-card {
+  background: #ffffff;
+  border-radius: 14px;
+  border: 1px solid var(--mid-gray);
+  overflow: hidden;
+  transition: 0.2s ease;
+  position: relative;
+  height: 40rem;
+}
+
+.campaign-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+}
+
+/* Image */
+.campaign-card img {
+  height: 50%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  background: #ddd;
+}
+
+/* Category badge */
+.category-badges {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  gap: 6px;
+}
+
+.badge-blue {
+  background: var(--primary-blue);
+  color: white;
+  padding: 0.35rem 0.7rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* Body */
+.campaign-card-body {
+  padding: 1.1rem 1.2rem;
+  background: #f5f5f5;
+  height: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+}
+
+.campaign-title-card {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 0.3rem;
+}
+
+.campaign-desc {
+  font-size: 1rem;
+  color: #444;
+  margin-bottom: 0.6rem;
+}
+
+/* Progress */
+.raised-text {
+  font-size: 1rem;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+
+.progress-bar-wrapper {
+  width: 100%;
+  height: 20px;
+  background: #d4d4d4;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 0.8rem;
+}
+
+.progress-bar-green {
+  height: 100%;
+  background: var(--secondary-green);
+  border-radius: 20px;
+}
+
+/* Footer */
+.campaign-footer {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  margin-bottom: 0.5rem;
+}
+
+.author-text {
+  font-weight: 600;
+  font-size: 0.75rem;
+  color: #000;
+}
+
+.days-left-text {
+  color: #111;
+  font-weight: 600;
+  font-size: 0.75rem;
+
+}
+
+/* View Details Button */
+.card-btn {
+  width: 100%;
+  display: block;
+  text-align: center;
+  padding: 0.7rem;
+  margin-top: 0.5rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  color: white;
+  background: var(--primary-blue);
+  transition: 0.2s ease;
+}
+
+.card-btn:hover {
+  background: var(--primary-blue-hover);
+}
+
+/* ===========================================
+   CTA SECTION
+=========================================== */
+
+.cta-section {
+  text-align: center;
+  margin-top: 4rem;
+}
+
+.cta-grid {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+.cta-box {
+  width: 220px;
+  height: 130px;
+  background: var(--light-gray);
+  border: 1px solid var(--mid-gray);
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* =========================
+   Pagination
+   ========================= */
+.pagination-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+.pagination {
+  display: flex;
+  list-style: none;
+  padding-left: 0;
+}
+
+.pagination li {
+  margin: 0 0.25rem;
+}
+
+.pagination li a,
+.pagination li span {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  border-radius: 4px;
+  border: 1px solid #dee2e6;
+  color: #007bff;
+  text-decoration: none;
+}
+
+/* Hover for links */
+.pagination li a:hover {
+  background-color: #007bff;
+  color: #fff;
+}
+
+/* ACTIVE PAGE */
+.pagination li.active span {
+  background-color: #1E6FFF;
+  /* blue */
+  color: white;
+  border-color: #1E6FFF;
+  font-weight: 600;
+}
+
+
+/* ===========================================
+  Authentication e Registration
+=========================================== */
+
+.auth-container {
+  /* Centraliza o bloco de login na página */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+  /* Ocupa a altura da viewport */
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+
+.auth-container form {
+  max-width: 400px;
+  width: 100%;
+  margin: auto;
+  padding: 20px 40px 30px 40px;
+  /* Reduzimos o padding lateral para o novo layout */
+  background-color: var(--primary-darker-blue);
+  color: var(--secondary-blue2);
+  font-family: Arial, sans-serif;
+  border-radius: 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.auth-title {
+  text-align: center;
+  color: #ffffff;
+  margin-bottom: 25px;
+  font-size: 1.6rem;
+  font-weight: 1000;
+}
+
+.auth-container form label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: bold;
+  font-size: 0.95rem;
+}
+
+.auth-container form input[type="email"],
+.auth-container form input[type="password"],
+.auth-container form input[type="text"] {
+  width: 100%;
+  /* Agora ocupa 100% do contentor form */
+  height: 40px;
+  /* Altura fixa para ser mais visível */
+  padding: 10px 10px;
+  margin-bottom: 16px;
+  border: 1px solid var(--auth-input-border);
+  background-color: #ffffff;
+  color: var(--primary-darker-blue);
+  /* Texto escuro no fundo claro */
+  font-size: 0.95rem;
+  border-radius: 10px;
+  box-sizing: border-box;
+  /* Garante que o padding não expande a largura */
+}
+
+
+.auth-container form input:focus {
+  outline: none;
+  border-color: var(--primary-blue-hover);
+}
+
+/* Checkbox */
+.auth-container #rememberme {
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.auth-container form input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin-right: 10px;
+  vertical-align: middle;
+}
+
+.buttons-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.auth-container form button,
+.auth-container form .button-outline {
+  flex: 1;
+  /* Distribui o espaço entre os botões */
+  padding: 14px 10px;
+  margin: 0 5px;
+  /* Espaço entre botões */
+  border-radius: 25px;
+  font-weight: bold;
+  font-size: 1.00rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  text-align: center;
+  box-sizing: border-box;
+  line-height: 1;
+  border: 2px solid transparent;
+}
+
+.auth-container form button {
+  background-color: var(--primary-blue);
+  color: #ffffff;
+  border: none;
+}
+
+.auth-container form button:hover {
+  background-color: var(--primary-blue-hover);
+}
+
+.auth-container form .button-outline {
+  background-color: transparent;
+  color: #ffffff !important;
+  border: 2px solid var(--primary-blue);
+}
+
+.auth-container form .button-outline:hover {
+  background-color: var(--primary-blue-hover);
+  border: 2px solid var(--primary-blue-hover);
+  color: #ffffff;
+}
+
+.auth-container form .error {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--error-red);
+  font-size: 0.85rem;
+}
+
+.auth-container form .success {
+  display: block;
+  margin-top: 15px;
+  color: var(--secondary-green);
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.auth-title {
+  text-align: center;
+  color: #ffffff;
+  margin-bottom: 25px;
+  font-size: 1.6rem;
+  font-weight: 1000;
+}
+
+/* ===========================================
+  Admim Block
+=========================================== */
+
+button.block-campaign {
+  background-color: var(--bs-red);
+  border: none;
+  box-shadow: 2px 2px 3px rgba(0, 0, 0, 0.25);
+}
+
+.footer-links {
+  margin-top: 0.5rem;
+}
+
+.footer-links a {
+  margin: 0.5rem 0.5rem;
+  text-decoration: none;
+}
+
+.help-icon {
+  cursor: help;
+  color: #666;
+}
+
+
+/* ===========================================
+   MOBILE RESPONSIVE
+   =========================================== */
+@media (max-width: 768px) {
+
+  /* ---------- Base ---------- */
+  body {
+    padding: 80px 0 0;
+    font-size: 0.95rem;
+  }
+
+  .page-content {
+    padding: 1rem;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero-title {
+    font-size: 2.8rem;
+    text-align: center;
+  }
+
+  .hero-subtitle {
+    font-size: 1.6rem;
+    text-align: center;
+  }
+
+  .hero-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    margin-bottom: 3rem;
+  }
+
+  .hero-buttons a {
+    margin: 0;
+    width: 100%;
+    text-align: center;
+  }
+
+  /* ---------- Search ---------- */
+  .page-content .search-form {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .page-content .search-form input {
+    width: 100%;
+    font-size: 1rem;
+  }
+
+  /* ---------- Campaign Grid ---------- */
+  .campaign-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  /* ---------- Campaign Card ---------- */
+  .campaign-card {
+    height: auto;
+  }
+
+  .campaign-card img {
+    height: 220px;
+    object-fit: cover;
+    width: 100%;
+  }
+
+  .campaign-card-body {
+    height: auto;
+    padding: 1rem;
+  }
+
+  .campaign-title-card {
+    font-size: 1.3rem;
+  }
+
+  .campaign-desc {
+    font-size: 0.95rem;
+  }
+
+  .raised-text {
+    font-size: 0.95rem;
+  }
+
+  .campaign-footer {
+    font-size: 0.75rem;
+  }
+
+  .card-btn {
+    font-size: 0.95rem;
+    padding: 0.6rem;
+  }
+
+  /* ---------- CTA ---------- */
+  .cta-grid {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .cta-box {
+    width: 100%;
+    max-width: 260px;
+  }
+
+  /* ---------- Pagination ---------- */
+  .pagination {
+    flex-wrap: wrap;
+    gap: 0.3rem;
+  }
+
+  /* ---------- Auth Pages ---------- */
+  .auth-container {
+    padding: 10px;
+  }
+
+  .auth-container form {
+    padding: 20px;
+    max-width: 100%;
+    width: 100%;
+    border-radius: 16px;
+    margin: 0;
+  }
+
+  .auth-title {
+    font-size: 1.4rem;
+  }
+
+  .buttons-row {
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .auth-container form button,
+  .auth-container form .button-outline {
+    margin: 0;
+    width: 100%;
+  }
+
+  /* ---------- Admin / Block Buttons ---------- */
+  button.block-campaign {
+    width: 100%;
+    font-size: 0.95rem;
+    padding: 0.6rem;
+  }
+
+  /* ---------- Footer ---------- */
+  footer div p {
+    padding: 0 1rem;
+    font-size: 0.9rem;
+    text-align: center;
+  }
+}
+
+
+#notificationMode{
+  position: fixed;
+  top: 100px; 
+  right: 5px;
+  border: 1px solid black;
+  border-radius: 10px;
+  width: 350px;
+  height: 425px;
+  background: white;
+  padding: 15px;
+  
+}
+
+.notification-item {
+  padding: 8px;
+  border-bottom: 1px solid #eee;
+}
+.notification-body {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.notification-item:last-child {
+    border-bottom: none;
+}
+
+.notification-type {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 4px;
+}
+
+.notification-message {
+    display: block;
+    font-size: 14px;
+    color: #222;
+    text-decoration: none;
+    margin-bottom: 6px;
+}
+
+.notification-message:hover {
+    text-decoration: underline;
+}
+
+.notification-date {
+    font-size: 12px;
+    color: #aaa;
+}
+
+.notification-empty {
+    text-align: center;
+    font-size: 14px;
+    color: #999;
+    padding: 15px;
+}
+
+.notification-body {
+    max-height: 325px;
+    overflow-y: auto;
+}
+
+.button-notification {
+  margin-top:5px;
+  padding: 0.3em 0.8em;
+  border-radius: 6px;
+  border: 1px solid var(--primary-blue);
+  color: var(--primary-blue) !important;
+  transition: 0.2s;
+}
+
+.button-notification:hover {
+  background: var(--primary-blue-hover);
+  color: white !important;
+  border-color: var(--primary-blue-hover);
+}
+
+.notification {
+    position: fixed;
+    bottom: 20px;
+    right: -380px;
+    background-color: rgba(46, 204, 113);
+    color: #fff;
+    padding: 20px;
+    height:100px;
+    width: 300px;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease-in-out, right 0.3s ease-in-out;
+    transform: translateX(0);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.notification.show {
+  transform: translateX(0);
+  right: 20px;
+}
+
+
+.sino {
+  height: 1.8em;
+  margin: 0 0;
+  padding: 0 0;
+}
+
+
+/* ===========================================
+  Notifications
+=========================================== */

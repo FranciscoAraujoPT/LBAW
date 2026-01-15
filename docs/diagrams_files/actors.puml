@@ -1,0 +1,30 @@
+@startuml
+top to bottom direction
+
+actor "User" as U
+actor "Visitor" as V
+actor "Authenticated User" as AU
+actor "Campaign Creator" as CC
+actor "Campaign Supporter" as CS
+actor "Admin" as A
+actor "OAuth API" as OAA
+
+U <|-- V
+U <|-- AU
+AU <|-- CC
+AU <|-- CS
+
+note left of U
+A User is either:
+- a Visitor, or
+- an Authenticated User
+end note
+
+note right of AU
+An Authenticated User is:
+- a Campaign Creator, or
+- a Campaign Supporter, or
+- Both
+end note
+@enduml
+

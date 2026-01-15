@@ -1,0 +1,978 @@
+html {
+    box-sizing: border-box;
+    font-size: 62.5%;
+}
+
+body {
+    color: #606c76;
+    font-family: 'Roboto', 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif;
+    font-size: 1.6em;
+    font-weight: 300;
+    letter-spacing: .01em;
+    line-height: 1.6;
+}
+
+.button,
+button,
+input[type='button'],
+input[type='reset'],
+input[type='submit'],
+#delete-campaign-button {
+    color: #fff;
+    cursor: pointer;
+    display: inline-block;
+    font-size: 1.1rem;
+    font-weight: 700;
+    height: 3.8rem;
+    letter-spacing: .1rem;
+    line-height: 3.8rem;
+    padding: 0 3.0rem;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+/* --========== CAMPAIGN-SPECIFIC CSS ==========-- */
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    background-color: #007bff;
+    /* Blue button */
+    color: #fff;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: 500;
+    transition: background-color 0.2s ease;
+    font-size: 14px;
+    margin-top: 2rem;
+}
+
+.back-link:hover {
+    background-color: #0056b3;
+    /* Darker on hover */
+    text-decoration: none;
+}
+
+.back-link:active {
+    background-color: #004085;
+    /* Even darker on click */
+}
+
+.back-link::before {
+    content: '←';
+    margin-right: 6px;
+    font-weight: bold;
+}
+
+/* Main layout */
+.campaign-page {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/* Top Bar */
+.campaign-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.campaign-topbar .search-box input {
+    padding: .6rem 1rem;
+    width: 260px;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+}
+
+/* Use your primary blue */
+.follow-btn {
+    background: #007bff;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    margin-left: 2rem;
+}
+
+.campaign-report-btn img {
+    height: 28px;
+    width: 28px; /* Formato quadrado para o ícone */
+}
+
+.campaign-report-btn:hover{
+    transform: scale(1.1);
+}
+
+#delete-campaign-button {
+    display: inline-block;
+}
+
+/* Body Layout */
+.campaign-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+}
+
+.campaign-title {
+    font-size: 3rem;
+    margin-bottom: .3rem;
+}
+
+.campaign-title-box {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-self: center;
+}
+
+.campaign-title-sub-box {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    width: max-content;
+}
+
+.campaign-text-status {
+    font-size: 2rem;
+    margin: 0 1rem;
+}
+
+.btn-danger a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+.followers-count {
+    color: #555;
+    margin-bottom: 1rem;
+}
+
+.owner-buttons {
+    display: flex;
+    margin-bottom: 1rem;
+    margin-left: 2rem;
+}
+
+.edit-input {
+    border: 2px solid var(--mid-gray);
+    border-radius: 6px;
+    padding: 10px 12px;
+    background: #fff;
+    transition: border-color .2s;
+}
+
+.edit-input:focus {
+    border-color: var(--primary-green2);
+    box-shadow: 0 0 0 2px rgba(95, 164, 98, 0.25);
+}
+
+.action-btn {
+    border-radius: 6px;
+    padding: 8px 18px;
+    font-weight: 600;
+    color: white;
+}
+
+#edit-btn {
+    background-color: var(--primary-blue);
+}
+
+#cancel-btn {
+    background-color: rgba(220, 53, 69, 0.9);
+}
+
+#save-btn {
+    background-color: var(--primary-green2);
+}
+
+.action-btn:hover {
+    opacity: 0.9;
+}
+
+.delete-button {
+    width: 100%;
+    margin-left: 10px;
+    font-weight: bold;
+}
+
+.btn.btn-danger {
+    background-color: #dc3545;
+    border-color: #dc3545;
+    color: #fff;
+}
+
+.btn.btn-danger:hover,
+.btn.btn-danger:focus,
+.btn.btn-danger:active {
+    background-color: #bb2d3b;
+    border-color: #b02a37;
+    color: white;
+}
+
+.campaign-image-box {
+    background: #ffffff;
+    padding: 1rem;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    position: relative;
+}
+
+.campaign-image-box .carousel-item img {
+    width: 100%;
+    height: 100%;
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.carousel-remove-form {
+    background: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    line-height: 0 !important;
+    display: inline;
+}
+
+.carousel-remove-form button {
+    z-index: 10;
+    background-color: rgba(220, 53, 69, 0.9) !important;
+    border: none !important;
+    padding: 0.25rem 0.6rem;
+    font-size: 0.8rem;
+    border-radius: 4px;
+    color: white !important;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+}
+
+.carousel-remove-form button:hover {
+    background-color: rgba(220, 53, 69, 1) !important;
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    background-color: rgba(0, 0, 0, 0.4);
+    border-radius: 50%;
+    width: 2.5rem;
+    height: 2.5rem;
+}
+
+.campaign-image-box .carousel-control-prev,
+.campaign-image-box .carousel-control-next {
+    all: unset;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 15%;
+    cursor: pointer;
+    z-index: 0;
+}
+
+.campaign-image-box .carousel-control-prev {
+    left: 0;
+}
+
+.campaign-image-box .carousel-control-next {
+    right: 0;
+}
+
+.campaign-image-box .carousel-control-prev-icon,
+.campaign-image-box .carousel-control-next-icon {
+    display: block;
+}
+
+.campaign-image-box .carousel-control-prev:hover,
+.campaign-image-box .carousel-control-next:hover {
+    background: rgba(0, 0, 0, 0.1);
+}
+
+.placeholder-img {
+    width: 100%;
+    height: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f0f0f0;
+    color: #999;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+.campaign-image-box form.mt-3 {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.campaign-image-box form label {
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+}
+
+.campaign-image-box form input[type="file"] {
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    padding: 0.5rem;
+}
+
+.campaign-image-box form button {
+    width: fit-content;
+    background-color: #007bff;
+    color: white;
+    border-radius: 6px;
+    border: none;
+    padding: 0.5rem 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.campaign-image-box form button:hover {
+    background-color: #0056b3;
+}
+
+.campaign-image-box .carousel {
+    margin-bottom: 1rem;
+}
+
+.campaign-image-box form.add-media-form label {
+    font-weight: 600;
+}
+
+.campaign-image-box form.add-media-form input[type="file"] {
+    /* border: 1px solid #ccc !important;*/
+    background: #fff;
+    border: 2px solid var(--mid-gray);
+    padding: 8px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.campaign-image-box form.add-media-form button {
+    background: #21a36c !important;
+    color: white !important;
+    padding: 0.35rem 1rem;
+    border-radius: 6px;
+    border: none;
+    margin-top: 1rem;
+}
+
+.campaign-image-box form.add-media-form button:hover {
+    background: #1c8e5d !important;
+}
+
+
+.placeholder-img {
+    width: 100%;
+    height: 350px;
+    background: #e5e5e5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #777;
+    border-radius: 8px;
+}
+
+/* About */
+.about-box {
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+    margin: 1rem 0;
+    box-shadow: 0 0 4px rgba(0, 0, 0, .1);
+}
+
+.author-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: .5rem;
+}
+
+.about-text {
+    max-height: 120px;
+    /* collapsed height */
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+}
+
+.about-text.expanded {
+    max-height: 2000px;
+    /* large enough to show full text */
+}
+
+/* Read more button */
+.read-more-link {
+    margin-top: .5rem;
+    color: #007bff;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0;
+}
+
+/* About section Avatar */
+.about-author-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.about-box hr {
+    margin: .8rem 0 2rem;
+}
+
+.about-avatar img,
+.about-avatar .avatar-placeholder {
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.about-avatar .avatar-placeholder {
+    background: #d0d0d0;
+}
+
+.about-username {
+    display: flex;
+    justify-content: space-between;
+    width: 90%;
+}
+
+.updates-box {
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+    margin: 1rem 0;
+    box-shadow: 0 0 4px rgba(0, 0, 0, 0.1);
+    max-height: 300px;
+    overflow-y: scroll;
+}
+
+.campaign-update {
+    margin-bottom: 0.5rem;
+}
+
+.campaign-update h4 {
+    margin-bottom: 0.5rem;
+}
+
+.campaign-update p {
+    margin-bottom: 0.5rem;
+    overflow: hidden;
+}
+
+.add-update-form {
+    background: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 8px;
+    border: 1px solid #e0e0e0;
+    margin-bottom: 2rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.add-update-form h4 {
+    margin-bottom: 1rem;
+    color: #333333;
+    font-weight: 600;
+}
+
+.add-update-form input,
+.add-update-form textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+    transition: border 0.2s, box-shadow 0.2s;
+}
+
+.add-update-form input:focus,
+.add-update-form textarea:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+}
+
+.add-update-form button {
+    background-color: #007bff;
+    color: white;
+    padding: 0.5rem 1.25rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.2s;
+}
+
+.add-update-form button:hover {
+    background-color: #0056b3;
+}
+
+
+.add-update-form input::placeholder,
+.add-update-form textarea::placeholder {
+    color: #888888;
+    font-style: italic;
+}
+
+/* Comments */
+.comments-box form textarea {
+    font-size: 1.5rem;
+}
+
+/* Comment row */
+.comment-row {
+    display: flex;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    margin-top: 1rem;
+    margin-bottom: 1.2rem;
+    background: #ffffff; /* Azul acinzentado muito leve */
+    border-radius: 6px;
+    border: 1px solid #edf2f7;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.comment-row:hover {
+    background: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    border-color: #e2e8f0;
+}
+/* Avatar container */
+.comment-avatar img,
+.avatar-placeholder {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #fff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.avatar-placeholder {
+    background: #cbd5e0;
+}
+.comment-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.comment-content p {
+    font-size: 1.45rem;
+    line-height: 1.5;
+    color: #4a5568;
+    margin: 0.2rem 0 0.8rem 0;
+}
+
+.post-comment-box {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    width: 100%;
+}
+
+.comment-report-btn{
+    padding: 0 0;
+    margin:0 0;
+}
+.comment-report-btn img {
+    height: 25px;
+    width: 25px; /* Formato quadrado para o ícone */
+  
+}
+
+.comment-report-btn:hover{
+    transform: scale(1.1);
+}
+
+.comment-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #edf2f7;
+    padding-top: 0.8rem;
+    margin-top: auto;
+}
+
+.comment-meta .time {
+    font-size: 1.2rem;
+    color: #a0aec0;
+}
+
+
+.comment-delete-btn,
+.comment-block-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: opacity 0.2s;
+}
+
+.comment-delete-btn, 
+.comment-block-btn, 
+.comment-block-btn a {
+    color: #e53e3e;
+    text-decoration: none;
+}
+
+.comment-delete-btn:hover {
+    opacity: 0.7;
+}
+
+.comment-title-box {
+    display: flex;
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+}
+.comment-title-box strong {
+    font-size: 1.6rem;
+    color: #2d3748;
+}
+
+/* Right sidebar */
+.right-section {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    max-height: 400px;
+}
+
+/* Donation summary card */
+.stats-box {
+    background: white;
+    padding: 1.7rem;
+    border-radius: 16px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+}
+
+/* Top row inside the donation summary */
+.money-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.money-left .raised-amount {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: .3rem;
+}
+
+.goal-small,
+.donation-count {
+    font-size: 1.5rem;
+    color: #444;
+    margin-bottom: 0.2rem;
+    letter-spacing: 0.4px;
+}
+
+/* Circular progress */
+.progress-circle {
+    width: 70px;
+    height: 70px;
+    background: #007bff;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+.days-left {
+    margin-top: 0.8rem;
+    font-size: 1.5rem;
+    color: #444;
+}
+
+.donate-btn {
+    background-color: var(--primary-green2);
+    color: white;
+    
+    display: block;
+    width: 100%;
+    margin-top: 1.2rem;
+
+    padding: 12px 10px;
+    text-align: center;
+    text-decoration: none;
+    font-size: 1.7rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    box-sizing: border-box;
+}
+
+.share-btn {
+    width: 100%;
+    margin-top: .7rem;
+    background: #ddd;
+    color: #222;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.25rem;
+}
+
+.supporters-box {
+    overflow-y: scroll;
+    margin-top: 1rem;
+}
+
+/* Supporters box */
+.supporters-box h3 {
+    margin-bottom: .8rem;
+}
+
+.supporter {
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    background: #ffffff;
+    padding: .9rem;
+    border-radius: 12px;
+    margin-bottom: .1rem;
+    gap: .9rem;
+    border: 1px solid rgb(167, 164, 164);
+}
+
+.supporter .avatar {
+    width: 4rem;
+    height: 4rem;
+    background: #d0d0d0;
+    border-radius: 50%;
+}
+
+.supporter-info {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    width: 80%;
+}
+
+.supporter-info .amount {
+    color: #007bff;
+    font-weight: 600;
+    font-size: 1.5rem;
+}
+
+.support-time {
+    font-size: 1.25rem;
+    color: #666;
+    margin-left: 80%;
+    margin-top: 1px;
+    margin-bottom: 10px;
+}
+
+.user-link {
+    text-decoration: none;
+    color: inherit;
+}
+
+.user-link:hover {
+    text-decoration: underline;
+}
+
+
+/* ========== MOBILE RESPONSIVE STYLES  =========== */
+@media (max-width: 768px) {
+    html {
+        font-size: 58%;
+    }
+
+    body {
+        font-size: 1.5rem;
+    }
+
+    .follow-btn {
+        width: 20%;
+    }
+
+    /* Page container */
+    .campaign-page {
+        padding: 0 1rem;
+    }
+
+    /* Top bar */
+    .campaign-topbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .back-link {
+        font-size: 1.3rem;
+        padding: 6px 10px;
+        margin-top: 0;
+    }
+
+    /* Title & owner buttons */
+    .campaign-title-box {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .campaign-title-sub-box {
+        width: 100%;
+    }
+
+    .follow-btn {
+        width: max-content;
+    }
+
+    .owner-buttons {
+        margin-left: 0;
+        flex-wrap: wrap;
+        gap: .5rem;
+    }
+
+    /* Main layout → stack */
+    .campaign-layout {
+        grid-template-columns: 1fr;
+    }
+
+    /* Images */
+    .campaign-image-box .carousel-item img {
+        max-height: 250px;
+    }
+
+    .placeholder-img {
+        height: 220px;
+    }
+
+    /* About section */
+    .about-box {
+        padding: 1.5rem;
+    }
+
+    .about-author-row {
+        flex-direction: row;
+        align-items: center;
+        gap: .8rem;
+    }
+
+    .about-avatar img,
+    .about-avatar .avatar-placeholder {
+        width: 3.5rem;
+        height: 3.5rem;
+    }
+
+    .about-username {
+        width: 100%;
+        flex-direction: column;
+        gap: .2rem;
+    }
+
+    /* Updates */
+    .updates-box {
+        padding: 1.5rem;
+    }
+
+    .campaign-update h4 {
+        font-size: 1.6rem;
+    }
+
+    /* Sidebar */
+    .right-section {
+        gap: 1.2rem;
+    }
+
+    .stats-box {
+        padding: 1.3rem;
+        border-radius: 12px;
+    }
+
+    .money-row {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .progress-circle {
+        width: 60px;
+        height: 60px;
+        font-size: .9rem;
+    }
+
+    /* Buttons */
+    .donate-btn,
+    .share-btn,
+    #delete-campaign-button {
+        width: 100%;
+        margin-left: 0;
+        font-size: 1.2rem;
+    }
+
+    /* Comments */
+    .comments-box {
+        margin-top: 2rem;
+    }
+
+    .comment-row {
+        flex-direction: column;
+        gap: .5rem;
+        padding: .8rem;
+    }
+
+    .comment-avatar img,
+    .avatar-placeholder {
+        width: 40px;
+        height: 40px;
+    }
+
+    .comment-content {
+        padding-right: 0;
+    }
+
+    .comment-meta {
+        font-size: 1.3rem;
+        text-align: left;
+    }
+
+    .comment-title-box {
+        flex-direction: column;
+        gap: .3rem;
+    }
+
+    .comment-block-btn {
+        font-size: 1.2rem;
+    }
+
+    /* Supporters */
+    .supporter {
+        padding: .7rem;
+    }
+
+    .supporter-info {
+        width: 100%;
+        flex-direction: column;
+        gap: .3rem;
+    }
+
+    .support-time {
+        margin-left: 0;
+        font-size: 1.2rem;
+    }
+}

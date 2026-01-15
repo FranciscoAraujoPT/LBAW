@@ -1,0 +1,231 @@
+.chat-wrapper {
+    display: flex;
+    height: calc(100vh - 160px); /* Ajusta conforme a altura do teu header/footer */
+    background: #ffffff;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    border: none;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+/* Coluna Esquerda: Lista */
+.chat-sidebar {
+    width: 350px;
+    border-right: 1px solid #e9edef;
+    display: flex;
+    flex-direction: column;
+    background-color: #ffffff;
+}
+/* Altura fixa para ambos os cabeçalhos ficarem alinhados */
+.sidebar-header, 
+.chat-header {
+    height: 60px; /* Ajusta este valor conforme preferires */
+    display: flex;
+    align-items: center;
+    padding: 0 15px; /* Mantém o padding lateral, remove o vertical */
+    box-sizing: border-box;
+}
+.sidebar-header {
+    background:  #ffffff;
+    border-bottom: 1px solid #e9edef;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chat-list {
+    overflow-y: auto;
+    flex: 1;
+}
+.chat-item {
+    padding: 12px 15px;
+    border-bottom: 1px solid #f5f6f6;
+    cursor: pointer;
+    transition: 0.2s;
+    display: flex;
+    align-items: center;
+}
+.chat-avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%; /* Faz a imagem ficar circular */
+    object-fit: cover;  /* Garante que a foto não fique esticada */
+    margin-right: 15px; /* Espaço entre a foto e o nome */
+    border: 2px solid #fff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.chat-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-name {
+    font-size: 0.95rem;
+    color: #333;
+}
+.chat-item:hover { background: #f0f7ff; }
+.chat-item.active { background: #e7f3ff; border-left: 4px solid #007bff; }
+/* Coluna Direita: Conversa */
+
+.chat-main {
+
+    display: flex;
+    flex-direction: column;
+    height: 100%; /* Ou a altura fixa que deste ao chat-wrapper */
+    flex-grow: 1;
+    overflow: hidden;
+    background: #fdfdfd;
+  
+}
+#active-chat-container {
+    display: flex; /* O JS vai ativar isto */
+    flex-direction: column;
+    flex: 1;
+    height: 100%;
+    width: 100%;
+}
+.active-chat-hidden {
+    display: none !important;
+}
+.chat-header {
+    padding: 15px 20px;
+    border-bottom: 1px solid #eee;
+    background:#f8f9fa;
+    font-weight: 600;
+}
+.messages-container {
+    flex: 1; /* Ocupa todo o espaço entre o header e o footer */
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    gap: 12px;
+}
+/* Esconde o container do chat por padrão */
+
+/* Centraliza o conteúdo de boas-vindas */
+.welcome-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex:1;
+    width: 100%;
+    text-align: center;
+    padding: 20px;
+    background-color: #f8f9fa; /* Um tom cinza leve para destacar da sidebar */
+}
+
+.welcome-content {
+    /* Garante que o conteúdo interno não se espalhe demasiado */
+    max-width: 500px;
+}
+
+.welcome-content img {
+    height: 6em; /* Usei pixels para ser mais previsível que 6em */
+    width: auto;
+    margin-bottom: 24px;
+    opacity: 0.8; 
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+.welcome-content h1 {
+    font-size: 1.8rem;
+    color: #41525d;
+    font-weight: 300;
+}
+
+.welcome-content p {
+    color: #667781;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+/* Bolhas */
+.message-row { display: flex; width: 100%; }
+.message-row.incoming { justify-content: flex-start; }
+.message-row.outgoing { justify-content: flex-end; }
+.message-bubble {
+    max-width: 70%;
+    min-width: 90px;      /* Aumentado para garantir que a data/dia cabe sempre */
+    /* Ordem: Cima (10px) | Lados (15px) | Baixo (25px) */
+    padding: 10px 15px 25px 15px; 
+    position: relative;
+    border-radius: 18px;
+    font-size: 0.95rem;
+    /* Adiciona isto para evitar que o texto passe por cima da data em bolhas pequenas */
+    word-wrap: break-word;
+}
+
+.incoming .message-bubble { background: #f1f1f1; color: #333; border-bottom-left-radius: 2px; }
+.outgoing .message-bubble { background: #007bff; color: #fff; border-bottom-right-radius: 2px; }
+.chat-footer {
+    padding: 15px;
+ 
+    background: #fff;
+}
+
+
+/* O container agora é que tem a borda e o fundo branco */
+.input-group {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 5px 10px; /* Espaço interno para o botão não colar nas bordas */
+    transition: all 0.2s ease;
+}
+
+.input-group:focus-within {
+    border-color: #007bff;
+    box-shadow: 0 0 2px 2px rgba(0, 123, 255, 0.3);
+}
+.input-group input {
+    flex: 1;
+    border: none !important;
+    outline: none !important;
+    padding: 8px;
+    background: transparent;
+    font-size: 0.95rem;
+}
+
+.btn-send-inner {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 5px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    height: 32px; /* Altura menor para caber lá dentro */
+}
+
+.btn-send-inner:hover {
+    background-color: #0056b3;
+}
+
+
+
+.message-time {
+    position: absolute;
+    bottom: 5px;
+    right: 12px;
+    font-size: 0.7rem;
+    opacity: 0.6;
+}
+
+/* Cor da hora para mensagens recebidas */
+.incoming .message-time {
+    color: #667781;
+}
+
+/* Cor da hora para as tuas mensagens (branco ou azul claro para contraste) */
+.outgoing .message-time {
+    color: #e2e8f0;
+}
